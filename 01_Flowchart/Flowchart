@@ -1,0 +1,137 @@
+
+📊 **Flowcharts & Pseudocodes**
+
+Before jumping straight into writing Java syntax, I spent today learning how to think like a programmer. Whenever we get a coding problem, we shouldn't start typing code immediately.
+Instead, we need to map out the logic first—and that is exactly where Flowcharts and Pseudocodes come in.
+
+💡 Core Concepts 
+
+1. What is a Flowchart?
+
+Flowchart is just a visual roadmap of a solution. Instead of writing paragraphs, we draw boxes and connect them with arrows to see where the data goes and where decisions are made.
+• Oval (Start / Stop): Marks where the program begins and ends.
+• Parallelogram (Input / Output): Used whenever we take data from the user or print something on the screen.
+• Rectangle (Process): The "work" box—where all math calculations or variable updates happen.
+• Diamond (Decision): The "thinking" box—used for Yes/No or True/False conditions (like if-else).
+• Arrows: Show the exact direction the computer follows step-by-step.
+
+2. What is Pseudocode?
+
+Pseudocode is "rough-draft code" written in plain English. It doesn't follow strict Java rules (no semicolons or brackets to worry about),
+which lets me focus 100% on getting the logic right first.
+
+🧠 Problem Breakdown & Pseudocodes
+
+Here are the 5 foundational problems I practiced today, organized by their purpose and my thought process behind solving them.
+
+1. Sum of Two Numbers
+
+• Purpose: To understand the basic flow of taking inputs, processing a simple calculation, and displaying the output.
+This is the simplest linear flow—no conditions, no loops, just straight top-to-bottom execution.
+
+START
+  // Step 1: Ask the user for two numbers
+  INPUT num1, num2
+  
+  // Step 2: Add them together and store the result
+  sum = num1 + num2
+  
+  // Step 3: Show the final answer
+  PRINT sum
+END
+
+2. Calculate Simple Interest
+
+• Purpose: To practice translating a real-world mathematical formula into sequential programming steps.
+• Order of operations matters here. Multiplying P, R, and T first before dividing by 100 keeps the calculation clean.
+
+START
+  // Step 1: Take Principal (P), Rate (R), and Time (T) as inputs
+  INPUT P, R, T
+  
+  // Step 2: Apply the standard Simple Interest formula
+  simple_interest = (P * R * T) / 100
+  
+  // Step 3: Display the calculated interest
+  PRINT simple_interest
+END
+
+3. Maximum of Three Numbers
+
+• Purpose: To learn how decision-making (conditional branching) works when comparing multiple values.
+• Instead of checking every possible combination randomly, I compare one number against the other two using AND. 
+If the first fails, I check the second; otherwise, the third is automatically the largest.
+
+START
+  // Step 1: Read three numbers from the user
+  INPUT a, b, c
+  
+  // Step 2: Check if 'a' is greater than or equal to both 'b' and 'c'
+  IF a >= b AND a >= c THEN
+      PRINT a + " is the largest"
+      
+  // Step 3: If not 'a', check if 'b' beats both 'a' and 'c'
+  ELSE IF b >= a AND b >= c THEN
+      PRINT b + " is the largest"
+      
+  // Step 4: If neither 'a' nor 'b' is the largest, it must be 'c'
+  ELSE
+      PRINT c + " is the largest"
+  END IF
+END
+
+4. Check if a Number is Prime or Not
+
+• Purpose: To understand loops and early exit conditions while testing divisibility.
+• A prime number is only divisible by 1 and itself. So, I start checking divisors from 2 up to n - 1. The moment any number divides n completely 
+(remainder == 0), I know it's Not Prime and can stop checking immediately!
+
+START
+  INPUT n
+  
+  // Edge Case: Numbers 1 or below are never prime
+  IF n <= 1 THEN
+      PRINT "Not Prime"
+      STOP
+  END IF
+  
+  // Start testing divisors from 2
+  divisor = 2
+  
+  // Keep checking until we reach n - 1
+  WHILE divisor < n
+      // If 'n' divides cleanly with 0 remainder, it has a factor
+      IF n % divisor == 0 THEN
+          PRINT "Not Prime"
+          STOP  // Exit early, no need to check further
+      END IF
+      
+      // Move to the next number
+      divisor = divisor + 1
+  END WHILE
+  
+  // If the loop finishes without finding any divisor, it's Prime!
+  PRINT "Prime"
+END
+
+5. Sum of First N Natural Numbers
+
+• Purpose: To learn how to use an accumulator variable (sum) inside a loop to repeatedly add numbers.
+• I need a counter (i) that goes from 1 up to N, and a bucket (sum) starting at 0 that keeps collecting the values on every round of the loop.
+
+START
+  // Input how many natural numbers we want to add
+  INPUT n
+  
+  sum = 0   // Bucket to store the running total
+  i = 1     // Counter starting from the first natural number
+  
+  // Repeat until the counter crosses 'n'
+  WHILE i <= n
+      sum = sum + i   // Add current number to the total
+      i = i + 1       // Increment counter for the next round
+  END WHILE
+  
+  // Print the final accumulated sum
+  PRINT sum
+END
