@@ -1,0 +1,63 @@
+☕ **Variables & Data Types in Java**
+
+After mapping out logic with Flowcharts and Pseudocodes, I spent today diving into actual Java syntax. 
+Instead of just memorizing commands, I focused on understanding *how* Java stores data, takes input, converts types, and actually runs code under the hood.
+
+💡 **Core Concepts**
+
+1. **Boilerplate Code & How Java Runs**
+
+Every Java program starts with a fixed template (a `public class` whose name matches the `.java` file, and the `main` method where execution begins). 
+Behind the scenes, Java follows a two-step process that makes it **portable** across Windows, Mac, and Linux:
+• **Compilation:** Source Code (`.java`) ➔ Compiler (`javac`) ➔ Bytecode (`.class`). Any syntax errors are caught here.
+• **Execution:** Bytecode (`.class`) ➔ JVM (Java Virtual Machine) ➔ Native Machine Code (`0`s and `1`s) that runs on the computer.
+
+2. **Variables, Identifiers & Literals**
+
+• **Variables:** Containers in memory whose values can change (e.g., `int a = 10;`).
+• **Literals:** Fixed, universal values that never change (e.g., `2`, `'a'`, `3.14f`).
+• **Identifiers:** The names we give to variables, classes, or functions (can start with an alphabet, `_`, or `$`).
+
+3. **Data Types in Java**
+
+Java is a **strictly typed language**—you must declare the type of data before creating a variable.
+• **Primitive Data Types (Built-in):** `byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`.
+• **Non-Primitive Data Types:** `String`, Arrays, Classes, etc. (created/composed to hold more complex data).
+
+4. **Comments**
+
+Lines ignored by the compiler—written strictly for humans (and interviewers/teammates!) to read.
+• **Single-line:** `// comment`
+• **Multi-line:** `/* comment */`
+
+5. **Type Conversion, Type Casting & Type Promotion**
+
+• **Type Conversion (Implicit / Widening):** Java converts a smaller compatible type into a larger type automatically (`byte -> short -> int -> float -> long -> double`).
+• **Type Casting (Explicit / Narrowing):** Forcing a larger type into a smaller type manually—e.g., `int b = (int) 25.12f;`. Data after the decimal is chopped off (not rounded!).
+• **Type Promotion in Expressions:**
+  - Java automatically promotes `byte`, `short`, and `char` operands to `int` inside expressions.
+  - If an expression contains `long`, `float`, or `double`, the entire expression is promoted to the largest of those types.
+
+---
+
+🧠 **Basic Programs & Practice Breakdown**
+
+Here are the foundational Java programs I practiced today, organized by their purpose and logic.
+
+1. **Sum of Two Numbers (Hardcoded & User Input)**
+
+• Purpose: To practice storing values in variables, calculating a result, and using `Scanner` (`import java.util.*;`) to take live input from the user instead of hardcoding values.
+
+import java.util.*;
+
+public class SumInput {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int sum = a + b;
+        
+        System.out.println("Sum is: " + sum);
+    }
+}
