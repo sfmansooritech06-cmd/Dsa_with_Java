@@ -1,0 +1,103 @@
+Operator Precedence & Associativity
+
+Operator precedence determines the order in which operators are evaluated in an expression.
+When two operators have the same precedence, associativity decides the direction (Left to Right or Right to Left).
+
+Precedence (High → Low)	Operators	Associativity
+1	Postfix increment / decrement (x++, x--)	Left to Right
+2	Prefix increment / decrement & Unary (++x, --x, +, -, !)	Right to Left
+3	Multiplicative (*, /, %)	Left to Right
+4	Additive (+, -)	Left to Right
+5	Shift (<<, >>, >>>)	Left to Right
+6	Relational (<, <=, >, >=)	Left to Right
+7	Equality (==, !=)	Left to Right
+8	Bitwise AND (&)	Left to Right
+9	Bitwise XOR (^)	Left to Right
+10	Bitwise OR (|)	Left to Right
+11	Logical AND (&&)	Left to Right
+12	Logical OR (||)	Left to Right
+13	Ternary (? :)	Right to Left
+14	Assignment (=, +=, -=, *=, /=, %=)	Right to Left
+
+
+**Practice Questions & Solutions**
+
+Question 1
+public class Test {
+    public static void main(String[] args) {
+        int x = 2, y = 5;
+        int exp1 = (x * y / x);
+        int exp2 = (x * (y / x));
+        System.out.print(exp1 + " , ");
+        System.out.print(exp2);
+    }
+}
+Output: 5 , 4
+Explanation: In exp1, (2 * 5) / 2 = 10 / 2 = 5. In exp2, integer division happens first: y / x = 5 / 2 = 2, so 2 * 2 = 4.
+
+Question 2
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 200, y = 50, z = 100;
+        if (x > y && y > z) {
+            System.out.println("Hello");
+        }
+        if (z > y && z < x) {
+            System.out.println("Java");
+        }
+        if ((y + 200) < x && (y + 150) < z) {
+            System.out.println("Hello Java");
+        }
+    }
+}
+Output: Java
+Explanation: Only the second condition (100 > 50 && 100 < 200) evaluates to true.
+
+
+Question 3
+public class Test {
+    public static void main(String[] args) {
+        int x, y, z;
+        x = y = z = 2;
+        x += y;
+        y -= z;
+        z /= (x + y);
+        System.out.println(x + " " + y + " " + z);
+    }
+}
+Output: 4 0 0
+Explanation: x = 2 + 2 = 4, y = 2 - 2 = 0, z = 2 / (4 + 0) = 2 / 4 = 0 (integer division).
+
+
+Question 4
+public class Test {
+    public static void main(String[] args) {
+        int x = 9, y = 12;
+        int a = 2, b = 4, c = 6;
+        int exp = 4/3 * (x + 34) + 9 * (a + b * c) + (3 + y * (2 + a)) / (a + b*y);
+        System.out.println(exp);
+    }
+}
+Output: 278
+Explanation:
+4/3 * (9 + 34) -> 1 * 43 = 43
+9 * (2 + 4 * 6) -> 9 * 26 = 234
+(3 + 12 * 4) / (2 + 48) -> 51 / 50 = 1
+Total: 43 + 234 + 1 = 278
+
+
+Question 5
+public class Test {
+    public static void main(String[] args) {
+        int x = 10, y = 5;
+        int exp1 = (y * (x / y + x / y));
+        int exp2 = (y * x / y + y * x / y);
+        System.out.println(exp1);
+        System.out.println(exp2);
+    }
+}
+Output:
+20
+20
+lanation: exp1 = 5 * (2 + 2) = 20, and exp2 = (50 / 5) + (50 / 5) = 10 + 10 = 20.
