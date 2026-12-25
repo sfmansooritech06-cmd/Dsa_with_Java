@@ -1,0 +1,114 @@
+# Operators in Java
+
+This module covers all fundamental **Operators in Java**, complete with syntax, examples, precedence & associativity rules, and solved practice questions.
+
+---
+
+## 1. What is an Operator?
+
+An **operator** is a symbol that tells the compiler to perform a specific operation on one or more values (**operands**).
+
+```java
+int sum = a + b;
+// 'a' and 'b' are operands
+// '+' is the operator
+
+
+**Types of Operators**
+Arithmetic Operators (Binary & Unary)
+Relational Operators
+Logical Operators
+Assignment Operators
+
+1. **Arithmetic Operators**
+
+Used to perform basic mathematical operations.
+
+A. Binary Arithmetic Operators (Two Operands)
+
+Operator	Name	Example (a = 10, b = 5)	Output
++	Addition	a + b	15
+-	Subtraction	a - b	5
+*	Multiplication	a * b	50
+/	Division	a / b	2
+%	Modulo (Remainder)	a % b	0
+
+
+public class ArithmeticOperators {
+    public static void main(String[] args) {
+        int a = 10, b = 5;
+        System.out.println("Add = " + (a + b));
+        System.out.println("Subtract = " + (a - b));
+        System.out.println("Multiply = " + (a * b));
+        System.out.println("Divide = " + (a / b));
+        System.out.println("Remainder = " + (a % b));
+    }
+}
+
+B. Unary Operators (Single Operand)
+
+Used to increment or decrement a variable by 1.
+
+Pre-increment (++a) / Pre-decrement (--a):
+Value changes first
+Updated value is used
+Post-increment (a++) / Post-decrement (a--):
+Old value is used first
+Value changes afterwards
+
+
+public class UnaryOperators {
+    public static void main(String[] args) {
+        // Pre-increment
+        int a = 10;
+        int b = ++a;
+        System.out.println("Pre-increment -> a: " + a + ", b: " + b); // 11, 11
+
+        // Post-increment
+        int x = 10;
+        int y = x++;
+        System.out.println("Post-increment -> x: " + x + ", y: " + y); // 11, 10
+    }
+}
+
+3. Relational Operators
+
+Used to compare two values. They always return a boolean (true or false).
+
+Operator	Meaning	Example (a = 10, b = 5)	Result
+==	Equal to	a == b	false
+!=	Not equal to	a != b	true
+>	Greater than	a > b	true
+<	Less than	a < b	false
+>=	Greater than or equal to	a >= b	true
+<=	Less than or equal to	a <= b	false
+
+Note: Single = is the assignment operator, whereas double == is the relational equality operator.
+
+4. Logical Operators
+
+Used to combine multiple boolean conditions.
+
+Operator	Name	Rule
+&&	Logical AND	Returns true only if both statements are true.
+||	Logical OR	Returns false only if both statements are false.
+!	Logical NOT	Reverses the result (true -> false, false -> true).
+
+public class LogicalOperators {
+    public static void main(String[] args) {
+        System.out.println((3 > 2) && (5 > 0)); // true
+        System.out.println((3 < 2) || (5 > 2)); // true
+        System.out.println(!(3 > 2));           // false
+    }
+}
+5. Assignment Operators
+
+Used to assign values to variables. Compound assignment operators are cleaner and slightly faster to execute.
+
+Operator	Equivalent To	Example (a = 10)	Result
+=	Assign	a = 5	5
++=	a = a + 5	a += 5	15
+-=	a = a - 5	a -= 5	5
+*=	a = a * 5	a *= 5	50
+/=	a = a / 5	a /= 5	2
+%=	a = a % 5	a %= 5	0
