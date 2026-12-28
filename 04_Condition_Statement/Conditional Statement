@@ -1,0 +1,217 @@
+# Conditional Statements in Java
+
+This module covers all fundamental **Conditional Statements in Java**, complete with syntax, examples, comparison tables, and solved practice programs.
+
+---
+
+## 1. What is a Conditional Statement?
+
+A **conditional statement** allows a program to make decisions and execute different blocks of code based on whether a given condition evaluates to `true` or `false`.
+
+
+if (age >= 18) {
+    System.out.println("Adult");
+}
+// 'age >= 18' is the condition
+```
+
+---
+
+## Types of Conditional Statements
+1. `if-else` Statement
+2. `else-if` Ladder
+3. Ternary Operator (`? :`)
+4. `switch` Statement
+
+---
+
+## 1. `if-else` Statement
+
+Executes the `if` block when the condition is `true`, and the `else` block when it is `false`.
+
+### Syntax
+```java
+if (condition) {
+    // executes if condition is true
+} else {
+    // executes if condition is false
+}
+```
+
+### Example A: Print the Largest of 2 Numbers
+```java
+public class LargestOfTwo {
+    public static void main(String[] args) {
+        int a = 10, b = 5;
+
+        if (a >= b) {
+            System.out.println("A is largest: " + a);
+        } else {
+            System.out.println("B is largest: " + b);
+        }
+    }
+}
+```
+
+### Example B: Check if a Number is Odd or Even
+
+import java.util.Scanner;
+
+public class OddOrEven {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+
+        if (num % 2 == 0) {
+            System.out.println("EVEN");
+        } else {
+            System.out.println("ODD");
+        }
+    }
+}
+```
+
+---
+
+## 2. `else-if` Ladder
+
+Used to test multiple conditions sequentially from top to bottom. As soon as one condition is `true`, its block runs and the rest are skipped.
+
+### Syntax
+```java
+if (condition1) {
+    // executes if condition1 is true
+} else if (condition2) {
+    // executes if condition2 is true
+} else {
+    // executes if all conditions above are false
+}
+```
+
+### Example A: Income Tax Calculator
+
+| Income Slab | Tax Rate |
+| :--- | :--- |
+| Below 5 Lakhs | 0% |
+| 5 Lakhs to 10 Lakhs | 20% |
+| Above 10 Lakhs | 30% |
+
+```java
+import java.util.Scanner;
+
+public class IncomeTaxCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int income = sc.nextInt();
+        int tax;
+
+        if (income < 500000) {
+            tax = 0;
+        } else if (income >= 500000 && income < 1000000) {
+            tax = (int) (income * 0.2);
+        } else {
+            tax = (int) (income * 0.3);
+        }
+
+        System.out.println("Your tax is: " + tax);
+    }
+}
+```
+
+### Example B: Print the Largest of 3 Numbers
+```java
+public class LargestOfThree {
+    public static void main(String[] args) {
+        int a = 1, b = 3, c = 6;
+
+        if ((a >= b) && (a >= c)) {
+            System.out.println("Largest is A: " + a);
+        } else if (b >= c) {
+            System.out.println("Largest is B: " + b);
+        } else {
+            System.out.println("Largest is C: " + c);
+        }
+    }
+}
+```
+
+---
+
+## 3. Ternary Operator (`? :`)
+
+A shorthand single-line replacement for simple `if-else` statements.
+
+### Syntax
+```java
+variable = (condition) ? statement1 : statement2;
+// If condition is true -> statement1 is returned
+// If condition is false -> statement2 is returned
+```
+
+### Example: Check if a Student will Pass or Fail
+```java
+public class PassOrFail {
+    public static void main(String[] args) {
+        int marks = 67;
+
+        String status = (marks >= 33) ? "PASS" : "FAIL";
+        System.out.println(status); // PASS
+    }
+}
+```
+
+---
+
+## 4. `switch` Statement
+
+Compares a single variable against multiple fixed `case` values. Use `break` to stop execution from falling through into the next case.
+
+### Syntax
+```java
+switch (variable) {
+    case value1:
+        // code
+        break;
+    case value2:
+        // code
+        break;
+    default:
+        // runs if no case matches
+}
+```
+
+### Example: Basic Calculator
+```java
+import java.util.Scanner;
+
+public class Calculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a: ");
+        int a = sc.nextInt();
+        System.out.print("Enter b: ");
+        int b = sc.nextInt();
+        System.out.print("Enter operator (+, -, *, /, %): ");
+        char operator = sc.next().charAt(0);
+
+        switch (operator) {
+            case '+':
+                System.out.println(a + b);
+                break;
+            case '-':
+                System.out.println(a - b);
+                break;
+            case '*':
+                System.out.println(a * b);
+                break;
+            case '/':
+                System.out.println(a / b);
+                break;
+            case '%':
+                System.out.println(a % b);
+                break;
+            default:
+                System.out.println("Invalid Operator");
+        }
+    }
+}
