@@ -1,0 +1,96 @@
+Check the number is prime or not prime
+1. Basic Approach
+2. Optimized Approach
+--------
+There are two ways to check the number is prime or not 
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+class Main {
+    public static boolean isPrime(int num){
+        if (num <= 1) {
+            return false;
+        }
+        
+        boolean Prime = true;
+
+        for ( int i = 2; i <= num -1 ; i++) {
+
+            if (num % i == 0) {
+
+                Prime = false;
+                break;
+            }
+        }
+
+        return Prime;
+        
+    }
+    public static void main(String[] args) {
+        System.out.println( isPrime(76));
+        
+    }
+}
+
+# Prime Number Checker in Java (Basic Approach)
+
+This Java program checks whether a given integer is a prime number using a basic loop approach.
+
+## How It Works
+- Numbers less than or equal to `1` immediately return `false`.
+- A `for` loop iterates from `2` up to `num - 1`.
+- If `num` is divisible by any number in this range (`num % i == 0`), it sets `Prime` to `false` and breaks out of the loop.
+- Otherwise, it returns `true`.
+
+## Time Complexity
+- **O(n)** — In the worst case (when the number is prime), the loop runs `n - 2` times.
+
+## Sample Output
+
+Input: 76
+Output: false
+
+2. Optimized Code
+
+class Main {
+    public static boolean isPrime(int num) {
+        if (num <= 1) {
+            return false;
+        }
+
+        for (int i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i == 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPrime(11));
+    }
+}
+
+# Prime Number Checker in Java (Optimized Approach)
+
+This Java program checks whether a given integer is a prime number using an optimized loop up to `Math.sqrt(num)`.
+
+## Why `Math.sqrt(num)`?
+- Factors of a number always appear in pairs.
+- If a number `n` is divisible by a factor greater than `√n`, it must also be divisible by a smaller factor less than or equal to `√n`.
+- Therefore, checking divisors only up to `Math.sqrt(num)` is sufficient and avoids unnecessary iterations.
+
+## Complexity Comparison
+
+| Approach | Loop Limit | Time Complexity |
+
+| **Basic** | `num - 1` | **O(n)** |
+| **Optimized** | `Math.sqrt(num)` | **O(√n)** |
+
+## Sample Output
+
+Input: 11
+Output: true
+
+
