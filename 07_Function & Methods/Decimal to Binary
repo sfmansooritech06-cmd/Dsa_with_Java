@@ -1,0 +1,43 @@
+class Main {
+    public static void decimalToBinary(int num) {
+        int myNum = num; // Original number ko save kiya
+        int power = 0;
+        int binary = 0;
+        while (num > 0) {
+            int remainder = num % 2;
+            binary = binary + (remainder * (int)Math.pow(10, power));
+            power ++;
+            num = num / 2;
+            
+        }
+        
+        System.out.println("binary of " + myNum + " = " + binary);
+    }
+    
+    public static void main(String[] args) {
+        decimalToBinary(9);
+    }
+}
+
+
+# Decimal to Binary Converter in Java
+
+This Java program converts a decimal number (base-10) into its binary representation (base-2) using a `while` loop and `Math.pow()`.
+
+## How It Works
+1. **Preserve Original Input:** Saves the input decimal number in `myNum` so it can be displayed accurately in the final output.
+2. **Extract Remainder:** Uses `num % 2` to get the binary bit (`0` or `1`) in each iteration.
+3. **Calculate Positional Value:** Multiplies the `remainder` by `10^power` using `(int)Math.pow(10, power)` and adds it to `binary`.
+4. **Update Variables:** Increments `power` by `1` and divides `num` by `2` (`num = num / 2`).
+5. **Output:** Repeats until `num` becomes `0`, then prints the resulting binary number.
+
+## Example Walkthrough (`9`)
+- **Step 1:** `9 % 2 = 1` → `1 * 10⁰ = 1` (`binary = 1`, `num = 4`)
+- **Step 2:** `4 % 2 = 0` → `0 * 10¹ = 0` (`binary = 1`, `num = 2`)
+- **Step 3:** `2 % 2 = 0` → `0 * 10² = 0` (`binary = 1`, `num = 1`)
+- **Step 4:** `1 % 2 = 1` → `1 * 10³ = 1000` (`binary = 1001`, `num = 0`)
+
+## Sample Output
+```text
+binary of 9 = 1001
+```
