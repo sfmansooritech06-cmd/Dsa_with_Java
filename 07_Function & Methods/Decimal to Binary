@@ -3,6 +3,10 @@ class Main {
         int myNum = num; // Original number ko save kiya
         int power = 0;
         int binary = 0;
+        if (num == 0) {
+            System.out.println("Enter the valid number!");
+            return ;
+        }
         while (num > 0) {
             int remainder = num % 2;
             binary = binary + (remainder * (int)Math.pow(10, power));
