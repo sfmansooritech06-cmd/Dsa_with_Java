@@ -1,0 +1,41 @@
+class Main {
+    public static void bin_to_decimal(int num) {
+        int myNum = num; // Original number ko save kiya
+        int power = 0;
+        int decimal = 0;
+
+        while (num > 0) {
+            int last_digit = num % 10;
+            decimal = decimal + (last_digit * (int)Math.pow(2, power));
+            power++;
+            num = num / 10;
+        }
+        
+        System.out.println("decimal of " + myNum + " = " + decimal);
+    }
+    
+    public static void main(String[] args) {
+        bin_to_decimal(101);
+    }
+}
+
+Binary to Decimal Converter in Java
+
+This Java program converts a binary number (base-2) into its equivalent decimal number (base-10) using a `while` loop and `Math.pow()`.
+
+## How It Works
+1. **Preserve Original Input:** Saves the input binary number in `myNum` so it can be displayed accurately at the end.
+2. **Extract Digits:** Uses `num % 10` to extract the rightmost digit (`last_digit`) in each iteration.
+3. **Calculate Positional Value:** Multiplies `last_digit` by `2^power` using `(int)Math.pow(2, power)` and adds it to `decimal`.
+4. **Update Variables:** Increments `power` by `1` and removes the last digit from `num` using `num / 10`.
+5. **Output:** Repeats until `num` becomes `0`, then prints the final decimal value.
+
+## Example Walkthrough (`101`)
+- **Step 1:** `1 * 2⁰` = `1` (`decimal = 1`)
+- **Step 2:** `0 * 2¹` = `0` (`decimal = 1`)
+- **Step 3:** `1 * 2²` = `4` (`decimal = 5`)
+
+## Sample Output
+```text
+decimal of 101 = 5
+```
