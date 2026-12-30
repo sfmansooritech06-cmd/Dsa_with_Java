@@ -1,1 +1,21 @@
+class Main {
+    public static void main(String[] args) {
+        System.out.println("Printing Righit angle triangle");
+        for (int lines = 1; lines <= 5; lines++) {
+            for (int stars = 1; stars <= lines; stars++) {
+                System.out.print(" * ");
+            }
+            System.out.println();
+        }
+    }
+}
 
+
+Output of the code:-
+
+Printing Righit angle triangle
+ * 
+ *  * 
+ *  *  * 
+ *  *  *  * 
+ *  *  *  *  * 
