@@ -1,0 +1,154 @@
+                  *********************Function*****************
+
+
+A  function (also called a method) is a reusable block of code designed to perform a specific task when called.
+Using methods helps avoid repeating code and makes programs easier to organize and debug.
+
+1. Basic Function Syntax
+
+A standard method without inputs looks like this:
+
+
+returnType methodName() {
+    // body (code to execute)
+    return value; // required if returnType is not void
+}
+
+
+• returnType: The data type of the output (e.g., int, boolean, String, or void if it returns nothing).
+• methodName: The name used to call the method (written in camelCase, like printHello).
+
+
+Example:
+
+public static void greet() {
+    System.out.println("Hello, Java!");
+}
+
+
+2. Parameterized Syntax
+
+When a method needs input values to work with, you define parameters inside the parentheses ():
+java
+
+returnType methodName(dataType param1, dataType param2) {
+    // use param1 and param2
+    return result;
+}
+
+
+Example:
+java
+public static int add(int a, int b) {
+    return a + b;
+}
+
+
+                                ******************************* Parameters vs. Arguments ******************************************
+
+Parameters
+
+Variables listed inside the parentheses in the method definition
+Act as placeholders to receive data.
+Act as placeholders to receive data.
+
+Arguments
+
+Actual values passed into the method when calling it.
+Provide the real data to be processed.
+Act as placeholders to receive data.
+Example:- 5, 10 in add(5, 10)
+
+                            ******************************Call Stack*****************************
+                            
+4. Call Stack & What Happens in Memory
+
+Java manages method execution using a memory area called the Call Stack, which works on the LIFO (Last-In, First-Out) principle.
+1. Stack Frame Creation: Whenever a method is called, Java creates a dedicated block of memory on top of the Call Stack called a Stack Frame.
+2. Storing Local Data: This frame stores that method's local variables, parameters, and the return address (where to go back after finishing).
+3. Nested Calls: If main() calls add(), add() is pushed on top of main(). main() pauses until add() finishes.
+4. Cleanup (Pop): Once add() hits a return statement or reaches its closing brace }, its stack frame is removed (popped) from memory, its local variables are destroyed, and control returns to main().
+
+5. Types of Calling in Java (Call by Value vs. Call by Reference)
+
+Java is strictly Call by Value. It does not support Call by Reference.
+• How Call by Value works with Primitives (int, double, boolean):
+When you pass a variable to a method, Java passes a copy of its value. If the method modifies the parameter, the original variable in main() remains unchanged.java
+
+
+public static void change(int x) {
+    x = 50; // only changes the local copy
+}
+public static void main(String[] args) {
+    int a = 10;
+    change(a);
+    System.out.println(a); // Still prints 10!
+}
+
+                                                ******************** Function Overloading *************************
+
+Function Overloading allows a class to have multiple methods with the same name but different parameters, while Scope defines the exact region of a program where a variable can be accessed.
+
+1. Function (Method) Overloading
+
+Instead of inventing different names like addTwoInts() and addThreeInts(), Java lets you reuse the same method name as long as the parameter list (method signature) is different.
+
+Two Ways to Overload a Method:
+
+1. Different Number of Parameters:
+
+public static int add(int a, int b) {
+    return a + b;
+}
+
+public static int add(int a, int b, int c) {
+    return a + b + c;
+}
+
+
+2. Different Data Types of Parameters
+
+
+public static int multiply(int a, int b) {
+    return a * b;
+}
+
+public static double multiply(double a, double b) {
+    return a * b;
+}
+
+
+Important Rule: You cannot overload a method just by changing its return type (e.g., having both int sum(int a, int b) and double sum(int a, int b)). Java decides which method to call based only on the arguments passed.
+
+
+
+              **************************Variable Scope in Java************************************
+
+Scope controls the lifetime and visibility of variables. Once execution leaves a variable's scope, the variable is destroyed from memory.
+
+Scope Type	Where Declared	Where Accessible
+Method Scope	Inside a method (including parameters)	Anywhere inside that method after the line where it is declared. Not visible in other methods.
+Block Scope	Inside curly braces { } (like if, for, while, or standalone { })	Only inside those specific curly braces { }.
+
+
+Code Example:
+
+public class ScopeDemo {
+    public static void main(String[] args) {
+        // Method Scope: 'x' is accessible throughout main()
+        int x = 10;
+
+        if (x > 5) {
+            // Block Scope: 'y' only exists inside this 'if' block
+            int y = 20;
+            System.out.println(x + y); // Works (30)
+        }
+
+        // System.out.println(y); // ERROR! 'y' cannot be resolved outside the block
+        System.out.println(x);    // Works (10)
+    }
+
+    public static void anotherMethod() {
+        // System.out.println(x); // ERROR! 'x' belongs only to main()
+    }
+}
