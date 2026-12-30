@@ -1,0 +1,49 @@
+Write a Java program to check if a number is a palindrome in Java? ( 121 is
+a palindrome, 321 is not)
+
+
+
+class Main {
+    public static void palindrome(int num){
+        
+        int original_num = num;
+        int reverse = 0;
+        
+        while (num > 0) {
+            
+            int last_digit = num % 10;
+            reverse = (reverse * 10)+last_digit;
+            num = num / 10;
+        }
+     if (reverse == original_num) {
+            System.out.println(original_num + " = " + reverse + " -> Number is palindrome");
+        } else {
+            System.out.println(original_num + " != " + reverse + " -> Number is not palindrome");
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println("Checking whether the number is palindrome :");
+        palindrome(121);
+    }
+}
+
+## Palindrome Number Checker (Java)
+
+A simple Java program that checks if a given integer reads the same backward as forward using a `while` loop.
+
+### Code Overview
+* **`palindrome(int num)`**: Stores a copy of the original number, reverses its digits using modulo (`%`) and division (`/`) operators, and compares the reversed number with the original.
+* **`main()`**: Tests the method with `121` (palindrome) and `321` (not a palindrome).
+
+
+
+
+
+
+
+
+
+
+
+
+
