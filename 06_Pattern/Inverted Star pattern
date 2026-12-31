@@ -1,0 +1,55 @@
+
+class Main {
+  
+    public static void main(String[] args) {
+        int n =5;
+        System.out.println("Printing Hollow Rectangle");
+        for (int lines = 1; lines <= n; lines++) {
+            for (int star = 1; star <=  n-lines+1 ; star++) {
+                System.out.print(" * ");
+                
+            }
+            
+        
+       System.out.println();
+    }
+    }
+}
+
+******************************************************************************************************
+
+Printing Inverted Rectangle
+ *  *  *  *  * 
+ *  *  *  * 
+ *  *  * 
+ *  * 
+ * 
+
+
+
+*******************************************************************************************************
+
+## Inverted Half-Pyramid Pattern in Java
+
+A Java program that prints an inverted half-pyramid (triangle) star (`*`) pattern for a given number of rows (`n`) using nested `for` loops.
+
+### Logic / How It Works
+- **Outer Loop (`lines`)**: Runs from `1` to `n` to handle each row.
+- **Inner Loop (`star`)**: Runs from `1` to `n - lines + 1`, printing one less star on every new row.
+
+### Sample Output (`n = 5`)
+```text
+Printing Inverted Rectangle
+ *  *  *  *  * 
+ *  *  *  * 
+ *  *  * 
+ *  * 
+ * 
+```
+
+
+
+
+
+
+
