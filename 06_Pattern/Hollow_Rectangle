@@ -1,0 +1,67 @@
+
+
+class Main {
+    public static void hollow_rectangle(int rows, int cols){
+        for (int i = 1; i <= rows; i++) {
+            for (int j = 1; j <= cols; j++) {
+
+                // boundary conditions
+                if (i == 1|| j == 1|| i == rows || j == cols) {
+
+                    System.out.print("*");
+                }
+               else {
+                   System.out.print(" ");
+               }
+            }
+            System.out.println();
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println("Printing Hollow Rectangle");
+        hollow_rectangle(7,15);
+    }
+}
+
+
+**********************Output of the program*******************************
+
+Printing Hollow Rectangle
+***************
+*             *
+*             *
+*             *
+*             *
+*             *
+***************
+
+## Hollow Rectangle Pattern in Java
+
+A simple Java program that prints a hollow rectangle pattern of stars (`*`) for a given number of rows and columns using nested `for` loops.
+
+### Logic / How It Works
+- **Outer Loop (`i`)**: Controls the number of rows from `1` to `rows`.
+- **Inner Loop (`j`)**: Controls the number of columns from `1` to `cols`.
+- **Boundary Condition**: Prints `*` only when the current cell lies on the outer border (`i == 1`, `j == 1`, `i == rows`, or `j == cols`); otherwise, prints a space (`" "`).
+
+### Sample Output (`rows = 3, cols = 4`)
+```text
+****
+*  *
+****
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
