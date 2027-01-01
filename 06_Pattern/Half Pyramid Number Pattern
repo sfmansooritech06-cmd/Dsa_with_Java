@@ -1,0 +1,46 @@
+class Main {
+    public static void main(String[] args) {
+        System.out.println("Printing half pyramid patterns");
+        int n = 5;
+        for (int lines = 1; lines <= n; lines++) {
+            for (int num = 1; num <= lines; num++) {
+                System.out.print(num);
+            }
+            System.out.println();
+        }
+    }
+}
+
+*********************************************************************************************
+
+# Half Pyramid Number Pattern in Java
+
+A simple Java program that prints a half pyramid pattern using sequential numbers (`1` to `n`) with nested loops.
+
+## 💻 Code Overview
+
+- **Outer Loop (`lines`)**: Controls the number of rows (`1` to `n`).
+- **Inner Loop (`num`)**: Prints numbers starting from `1` up to the current row number.
+
+## 🖥️ Sample Output
+
+```text
+Printing half pyramid patterns
+1
+12
+123
+1234
+12345
+```
+
+## 🚀 How to Run
+
+1. Save the file as `Main.java`.
+2. Compile the program:
+   ```bash
+   javac Main.java
+   ```
+3. Run the compiled class:
+   ```bash
+   java Main
+   ```
