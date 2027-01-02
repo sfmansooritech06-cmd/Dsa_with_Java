@@ -1,0 +1,76 @@
+
+
+class Main {
+    public static void Inverted_Roated_Pyramid(int n){
+        for (int lines = 1; lines <=  n; lines++) {
+
+            for (int spaces = 1; spaces <= n-lines; spaces++) {
+                System.out.print(" ");
+                
+            }
+            for (int stars = 1; stars <= lines; stars++) {
+              System.out.print("*");   
+            }
+        System.out.println();
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println("Printing Inverted_Rotated_Half_Pyramid");
+        Inverted_Roated_Pyramid(7);
+    }
+}
+
+******************************************************************************************************************************
+
+
+Printing Inverted_Rotated_Half_Pyramid
+      *
+     **
+    ***
+   ****
+  *****
+ ******
+*******
+
+
+******************************************************************************************************************************
+
+# Inverted Rotated Half Pyramid in Java
+
+A Java program that prints a right-aligned (inverted rotated) half pyramid star pattern using nested loops.
+
+## 💻 Code Overview
+
+- **Outer Loop (`lines`)**: Controls the row count from `1` to `n`.
+- **Spaces Loop (`spaces`)**: Prints `n - lines` leading spaces so the pyramid aligns to the right.
+- **Stars Loop (`stars`)**: Prints `lines` stars (`*`) per row with matching spacing so alignment stays intact.
+
+
+## 🚀 How to Run
+
+1. Save the file as `Main.java`.
+2. Compile the program:
+   ```bash
+   javac Main.java
+   ```
+3. Run the compiled class:
+   ```bash
+   java Main
+   ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
